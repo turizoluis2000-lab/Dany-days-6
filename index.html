@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación para Dani Days</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      background-color: #ffe6f0;
+      color: #333;
+      margin-top: 60px;
+    }
+    h1 {
+      color: #d6336c;
+      font-size: 40px;
+    }
+    p {
+      font-size: 22px;
+      margin-bottom: 30px;
+    }
+    .btn-si {
+      background-color: #d6336c;
+      color: white;
+      border: none;
+      padding: 20px 40px;
+      margin: 10px;
+      font-size: 22px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    .btn-no {
+      background-color: #999;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      margin: 10px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .fecha {
+      margin-top: 50px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #d6336c;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Invitación Especial para Dani Days 💌</h1>
+  <p>Dani, ¿quieres acompañarme en este día especial de San Valentín?</p>
+  <button class="btn-si" onclick="mensajeSi()">Sí</button>
+  <button class="btn-no" onclick="agrandarSi()">No</button>
+  <div class="fecha">
+    📅 <span style="color:#a61e4d;">14 de Febrero</span> <br>
+    ⏰ <span style="color:#a61e4d;">7:00 PM</span>
+  </div>
+
+  <script>
+    let contadorNo = 0;
+
+    function agrandarSi() {
+      contadorNo++;
+      const btnSi = document.querySelector('.btn-si');
+      let size = parseInt(window.getComputedStyle(btnSi).fontSize);
+      btnSi.style.fontSize = (size + 10) + 'px';
+      btnSi.style.padding = (20 + (size - 22)) + 'px ' + (40 + (size - 22)) + 'px';
+
+      if (contadorNo >= 3) {
+        document.querySelector('.btn-no').style.display = 'none';
+      }
+    }
+
+    function mensajeSi() {
+      alert('Sabía que ibas a decir que sí, prometo que será especial 💖');
+    }
+  </script>
+</body>
+</html>
